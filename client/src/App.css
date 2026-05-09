@@ -1,0 +1,256 @@
+.appShell {
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 16px 20px;
+  border-bottom: 1px solid var(--border);
+}
+
+.brand {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+}
+
+.brandMark {
+  font-family: var(--heading);
+  color: var(--text-h);
+  font-weight: 600;
+  letter-spacing: -0.4px;
+}
+
+.brandSub {
+  font-size: 14px;
+  color: var(--text);
+}
+
+.nav {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.nav a {
+  text-decoration: none;
+  color: var(--text-h);
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+}
+
+.linkButton {
+  padding: 6px 10px;
+  border-radius: 8px;
+  border: 1px solid transparent;
+  background: transparent;
+  color: var(--text-h);
+}
+
+.linkButton:hover {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.nav a.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.content {
+  padding: 20px;
+  text-align: left;
+}
+
+.stack {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.spread {
+  justify-content: space-between;
+}
+
+.grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+
+  @media (max-width: 1024px) {
+    grid-template-columns: repeat(1, minmax(0, 1fr));
+  }
+}
+
+.card {
+  text-decoration: none;
+  color: inherit;
+  padding: 14px;
+  border-radius: 12px;
+  background: var(--social-bg);
+  border: 1px solid var(--border);
+}
+
+.card:hover {
+  box-shadow: var(--shadow);
+}
+
+.panel {
+  padding: 14px;
+  border-radius: 12px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+
+.authLayout {
+  display: grid;
+  place-items: center;
+  padding: 28px 0;
+}
+
+.authCard {
+  width: 520px;
+  max-width: 100%;
+  box-shadow: var(--shadow);
+}
+
+.authHeader {
+  gap: 8px;
+}
+
+.authTitle {
+  font-size: 40px;
+  margin: 0;
+  letter-spacing: -1.1px;
+  @media (max-width: 1024px) {
+    font-size: 30px;
+  }
+}
+
+.inputRow {
+  display: flex;
+  gap: 10px;
+  align-items: stretch;
+}
+
+.inputRow input {
+  flex: 1;
+}
+
+.inputAffix {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--accent-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+input:focus,
+textarea:focus,
+button:focus {
+  outline: none;
+}
+
+input:focus,
+textarea:focus {
+  border-color: var(--accent-border);
+  outline: 3px solid var(--accent-bg);
+  outline-offset: 1px;
+}
+
+button:hover:not(:disabled) {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+.filterButton {
+  padding: 8px 12px;
+  border-radius: 999px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+}
+
+.filterButton.active {
+  background: var(--accent-bg);
+  border-color: var(--accent-border);
+}
+
+input {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: transparent;
+  color: var(--text-h);
+  font: inherit;
+}
+
+button {
+  padding: 10px 12px;
+  border-radius: 10px;
+  border: 1px solid var(--border);
+  background: var(--social-bg);
+  color: var(--text-h);
+  font: inherit;
+  cursor: pointer;
+}
+
+button:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
+}
+
+.danger {
+  border-color: var(--accent-border);
+}
+
+.muted {
+  color: var(--text);
+}
+
+.small {
+  font-size: 14px;
+}
+
+.error {
+  color: var(--accent);
+}
+
+.ok {
+  color: var(--text-h);
+}
+
+.clamp {
+  display: -webkit-box;
+  -webkit-line-clamp: 3;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+.linkHint {
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 14px;
+}

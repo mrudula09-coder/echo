@@ -1,0 +1,24 @@
+# Dependencies
+**/node_modules/
+
+# Builds
+**/dist/
+**/dist-ssr/
+
+# Env
+**/.env
+**/.env.*
+
+# Logs
+**/logs/
+**/*.log
+
+# OS / editor
+.DS_Store
+.vscode/
+.idea/
+
+# Uploaded media (keep folder placeholders)
+server/uploads/**
+!server/uploads/.gitkeep
+!server/uploads/**/.gitkeep
