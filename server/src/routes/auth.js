@@ -2,16 +2,12 @@ const express = require('express');
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
 const User = require('../models/User');
+const { getJwtSecret } = require('../config/jwt');
 
 const router = express.Router();
 
 function signToken(userId) {
-  const secret = process.env.JWT_SECRET;
-  if (!secret) {
-    const err = new Error('Missing JWT_SECRET');
-    err.statusCode = 500;
-    throw err;
-  }
+  const secret = getJwtSecret();
   return jwt.sign({}, secret, { subject: String(userId), expiresIn: '7d' });
 }
 
@@ -116,7 +112,7 @@ router.get('/me', async (req, res, next) => {
     const token = auth.startsWith('Bearer ') ? auth.slice(7) : '';
     if (!token) return res.status(401).json({ error: 'Missing auth token' });
 
-    const payload = jwt.verify(token, process.env.JWT_SECRET);
+    const payload = jwt.verify(token, getJwtSecret());
     const user = await User.findById(payload.sub).lean();
     if (!user) return res.status(401).json({ error: 'Invalid user' });
 
