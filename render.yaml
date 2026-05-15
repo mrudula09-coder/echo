@@ -7,7 +7,7 @@
 services:
   - type: web
     name: echo-api
-    env: node
+    runtime: node
     rootDir: server
     plan: free
     buildCommand: npm install
@@ -29,8 +29,9 @@ services:
       # - key: UPLOADS_DIR
       #   value: /var/data
 
-  - type: static_site
+  - type: web
     name: echo-client
+    runtime: static
     rootDir: client
     plan: free
     buildCommand: npm install && npm run build
