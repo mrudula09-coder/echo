@@ -35,7 +35,7 @@ services:
     rootDir: client
     plan: free
     buildCommand: npm install && npm run build
-    staticPublishPath: dist
+    staticPublishPath: client/dist
     autoDeploy: true
     envVars:
       - key: VITE_API_URL
