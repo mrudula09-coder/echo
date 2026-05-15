@@ -29,7 +29,7 @@ services:
       # - key: UPLOADS_DIR
       #   value: /var/data
 
-  - type: static
+  - type: static_site
     name: echo-client
     rootDir: client
     plan: free
