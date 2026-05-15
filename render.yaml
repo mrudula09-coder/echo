@@ -1,0 +1,46 @@
+# Render Blueprint (optional)
+# This creates:
+# - a Node/Express Web Service for the API (server/)
+# - a Static Site for the Vite/React client (client/)
+# MongoDB is expected to be an external Atlas cluster (set MONGODB_URI).
+
+services:
+  - type: web
+    name: echo-api
+    env: node
+    rootDir: server
+    plan: free
+    buildCommand: npm install
+    startCommand: npm start
+    healthCheckPath: /api/health
+    autoDeploy: true
+    envVars:
+      - key: NODE_ENV
+        value: production
+      - key: MONGODB_URI
+        sync: false
+      - key: JWT_SECRET
+        sync: false
+      - key: CORS_ORIGIN
+        sync: false
+      - key: MAX_UPLOAD_BYTES
+        value: 30000000
+      # Optional: configure this if you attach a persistent disk.
+      # - key: UPLOADS_DIR
+      #   value: /var/data
+
+  - type: static
+    name: echo-client
+    rootDir: client
+    plan: free
+    buildCommand: npm install && npm run build
+    staticPublishPath: dist
+    autoDeploy: true
+    envVars:
+      - key: VITE_API_URL
+        sync: false
+    routes:
+      # React Router SPA fallback
+      - type: rewrite
+        source: /*
+        destination: /index.html

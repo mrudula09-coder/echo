@@ -5,6 +5,24 @@ This project is a full-stack app:
 - **Client**: Vite/React in `client/`
 - **DB**: MongoDB (recommended: MongoDB Atlas)
 
+## Option A) One-click-ish deploy with Render Blueprint (recommended)
+
+This repo includes a Render Blueprint at `render.yaml` that creates **two services**:
+- `echo-api` (Render Web Service) from `server/`
+- `echo-client` (Render Static Site) from `client/`
+
+In Render:
+1. **New** → **Blueprint** → connect your GitHub repo.
+2. Render will detect `render.yaml` and prompt for required env vars.
+
+Required env vars you must set during/after creation:
+- For `echo-api`: `MONGODB_URI`, `JWT_SECRET`, `CORS_ORIGIN`
+- For `echo-client`: `VITE_API_URL` (set to your API URL, e.g. `https://echo-api.onrender.com`)
+
+Note: you may need to deploy the API first to know its final URL.
+
+## Option B) Manual deploy (step-by-step)
+
 ## 1) Push to GitHub
 
 1. Create a new GitHub repo (example: `echo`).
